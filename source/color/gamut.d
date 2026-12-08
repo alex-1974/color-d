@@ -2067,7 +2067,7 @@ version (unittest)
             assert(referenceRayD.inGamut);
             assert(productionRayD.inGamut);
 
-            // R0.8 observed exact numerical equivalence in Oklab.
+            // Local MINDE retains the R0.8 exact comparison on this corpus.
             assert(
                 deltaEOK(
                     linearSRgbToOklab(
@@ -2079,16 +2079,7 @@ version (unittest)
                 ) == 0
             );
 
-            assert(
-                deltaEOK(
-                    linearSRgbToOklab(
-                        referenceRayD
-                    ),
-                    linearSRgbToOklab(
-                        productionRayD
-                    )
-                ) == 0
-            );
+            assert(r08RayReferenceClose(referenceRayD, productionRayD));
 
 
             const auto referenceLocalF =
@@ -2123,16 +2114,7 @@ version (unittest)
                 ) == 0
             );
 
-            assert(
-                deltaEOK(
-                    linearSRgbToOklab(
-                        referenceRayF
-                    ),
-                    linearSRgbToOklab(
-                        productionRayF
-                    )
-                ) == 0
-            );
+            assert(r08RayReferenceClose(referenceRayF, productionRayF));
 
 
             // R0.8 "approximate idempotence" boundary:
@@ -2163,6 +2145,47 @@ version (unittest)
 
             ++accepted;
         }
+    }
+
+
+    private bool r08RayReferenceClose(T)(
+        LinearSRgb!T reference,
+        LinearSRgb!T production
+    )
+    @safe pure nothrow @nogc
+    {
+        /*
+         * REFERENCE, limited to the paired 4096-case R0.8 corpus below.
+         * The reference materializes a*a+b*b through toOklch; the optimized
+         * sqrt expression may retain excess precision. Bit identity is not
+         * a mapping contract. Keep both RGB and perceptual error visible.
+         *
+         * Independent 80-digit evaluation qualifies per-route budgets of
+         * (RGB, deltaEOK) = (4e-6, 1e-6) for float and (8e-15, 2e-15)
+         * for double. Pairwise limits are their sums, not the mapper's JND
+         * or convergence thresholds. These are corpus regression bounds,
+         * not full-domain accuracy claims. See the maintainer investigation
+         * and tests/numerical/ray_trace_reference.py for reproducible evidence.
+         */
+        static if (is(T == float))
+        {
+            enum T rgbBound = 8e-6f;
+            enum T perceptualBound = 2e-6f;
+        }
+        else
+        {
+            enum T rgbBound = 1.6e-14;
+            enum T perceptualBound = 4e-15;
+        }
+
+        return reference.inGamut && production.inGamut &&
+            absoluteValue(reference.r - production.r) <= rgbBound &&
+            absoluteValue(reference.g - production.g) <= rgbBound &&
+            absoluteValue(reference.b - production.b) <= rgbBound &&
+            deltaEOK(
+                linearSRgbToOklab(reference),
+                linearSRgbToOklab(production)
+            ) <= perceptualBound;
     }
 
 
@@ -2515,6 +2538,62 @@ version (unittest)
     // R0.8 separate in-gamut dataset: both explicit mapping methods must take
     // the identity/fast path after ordinary target-space conversion.
     verifyR08InGamutFastPath(4096);
+}
+
+
+@safe pure nothrow @nogc unittest
+{
+    // Independent 80-digit real-arithmetic fixtures, regenerated with
+    // tests/numerical/ray_trace_reference.py. These also catch a shared
+    // reference/production regression that paired comparisons cannot see.
+    // Float cases: first failure, largest paired delta, DMD/LDC oracle maxima.
+    const Oklchf[4] inputsF = [
+        Oklchf(0.31134533882141113f, 0.39985591173171997f,
+            OklabHuef.fromDegrees(239.57923889160156f)),
+        Oklchf(0.94580352306365967f, 0.34207090735435486f,
+            OklabHuef.fromDegrees(121.17549133300781f)),
+        Oklchf(0.93999683856964111f, 0.39800342917442322f,
+            OklabHuef.fromDegrees(96.03839111328125f)),
+        Oklchf(0.94843310117721558f, 0.23986853659152985f,
+            OklabHuef.fromDegrees(101.69516754150391f))
+    ];
+    const LinearSRgbf[4] expectedF = [
+        LinearSRgbf(0, 0.034565351969809045f, 0.083739122081049926f),
+        LinearSRgbf(0.71018221567068436f, 1, 0.13854605133939555f),
+        LinearSRgbf(1, 0.83579158302351169f, 0.33355948588680705f),
+        LinearSRgbf(1, 0.88140349216026186f, 0.25570267423826257f)
+    ];
+    foreach (i; 0 .. inputsF.length)
+    {
+        const mapped = gamutMapRayTraceToLinearSRgb(inputsF[i]);
+        assert(mapped.inGamut);
+        assert(absoluteValue(mapped.r - expectedF[i].r) <= 4e-6f);
+        assert(absoluteValue(mapped.g - expectedF[i].g) <= 4e-6f);
+        assert(absoluteValue(mapped.b - expectedF[i].b) <= 4e-6f);
+    }
+
+    // Double cases: largest paired delta and DMD/LDC oracle RGB maxima.
+    const Oklchd[3] inputsD = [
+        Oklchd(0.91422252041851693, 0.45683335648775875,
+            OklabHued.fromDegrees(100.59310256051671)),
+        Oklchd(0.5108175764234778, 0.39468071543022076,
+            OklabHued.fromDegrees(262.26461235952206)),
+        Oklchd(0.948433081362963, 0.23986853117585846,
+            OklabHued.fromDegrees(101.69517019337397))
+    ];
+    const LinearSRgbd[3] expectedD = [
+        LinearSRgbd(1, 0.78014015247391072, 0.0097986803781845191),
+        LinearSRgbd(0, 0.077468902590403054, 0.89697766164288631),
+        LinearSRgbd(1, 0.88140345299511748, 0.25570237437478342)
+    ];
+    foreach (i; 0 .. inputsD.length)
+    {
+        const mapped = gamutMapRayTraceToLinearSRgb(inputsD[i]);
+        assert(mapped.inGamut);
+        assert(absoluteValue(mapped.r - expectedD[i].r) <= 8e-15);
+        assert(absoluteValue(mapped.g - expectedD[i].g) <= 8e-15);
+        assert(absoluteValue(mapped.b - expectedD[i].b) <= 8e-15);
+    }
 }
 
 
