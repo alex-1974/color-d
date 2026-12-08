@@ -44,7 +44,7 @@ jobs:
           dub --version
 
       - name: Debug unittests
-        run: dub test --compiler="$DC" --build=debug --force
+        run: bash .github/scripts/run-unit-tests.sh "$DC" default
 
       - name: DDox documentation smoke
         if: matrix.compiler == 'dmd-2.113.0'
@@ -62,7 +62,7 @@ jobs:
           retention-days: 7
 
       - name: Release unittests
-        run: dub test --compiler="$DC" --build=release --force
+        run: bash .github/scripts/run-unit-tests.sh "$DC" optimized
 
       - name: Extreme finite interpolation runtime probe
         shell: bash

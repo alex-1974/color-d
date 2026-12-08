@@ -1,0 +1,13 @@
+12 unit cells verified; 10 passes, 2 expected diagnostic compile failures
+4 compiled mutation controls rejected
+Production prefix unchanged
+9 hardlinks verified
+.workspace/README.md: same inode 4384875
+.workspace/ROADMAP.md: same inode 4384821
+.workspace/DESIGN_PRINCIPLES.md: same inode 6591640
+.workspace/DLANG_PRACTICES.md: same inode 6591641
+.workspace/RESEARCH.md: same inode 6591642
+.workspace/QUALITY_GATES.md: same inode 4385185
+.workspace/GIT_GITHUB_WORKFLOW.md: same inode 4385189
+.workspace/REPOSITORY_STANDARD.md: same inode 4385166
+.workspace/TOOLCHAIN_ISSUES.md: same inode 4385172
