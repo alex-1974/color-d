@@ -13,7 +13,8 @@ Owned worktree: `/home/alexander/Dokumente/ChatGPT/color-unit-investigation`.
 The nine ignored `.workspace` documents are hardlinks to the supplied canonical
 context. AGENTS, workspace numerical/quality/workflow/toolchain rules, repository
 README/design/roadmap, numerical policy, gamut ADRs and compiler policy were read.
-The user explicitly selected the branch/base instead of the usual develop base.
+The main agent assigned this branch/base for isolation instead of the usual
+develop base; it was not directly selected by the user.
 
 The probe checkout was read for source identity, rules, and retained evidence;
 its working files were not edited. The original dirty color checkout was not
