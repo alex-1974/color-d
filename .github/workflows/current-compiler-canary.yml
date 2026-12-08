@@ -59,9 +59,8 @@ jobs:
               public_api_root_surface \
               public_api_direct_modules
           do
-              "$DC" \
+              bash .github/scripts/run-compiler-probe.sh "$DC" \
                   -c \
-                  -I"$GITHUB_WORKSPACE/source" \
                   -i \
                   -of="$tmp/$probe.o" \
                   "$GITHUB_WORKSPACE/tests/compat/$probe.d"
@@ -75,8 +74,7 @@ jobs:
           tmp="$(mktemp -d)"
           trap 'rm -rf "$tmp"' EXIT
 
-          "$DC" \
-              -I"$GITHUB_WORKSPACE/source" \
+          bash .github/scripts/run-compiler-probe.sh "$DC" \
               -i \
               -of="$tmp/special-values" \
               "$GITHUB_WORKSPACE/tests/numerical/special_value_semantics.d"

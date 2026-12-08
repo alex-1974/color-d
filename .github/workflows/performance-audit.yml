@@ -12,6 +12,7 @@ on:
       - "source/color/xyz.d"
       - "source/color/gamut.d"
       - "tests/performance/**"
+      - ".github/scripts/run-compiler-probe.sh"
       - ".github/workflows/performance-audit.yml"
   workflow_dispatch:
 
@@ -42,12 +43,11 @@ jobs:
       - name: Build focused release probe
         shell: bash
         run: |
-          "$DC" \
+          bash .github/scripts/run-compiler-probe.sh "$DC" \
               -O3 \
               -release \
               -boundscheck=off \
               -mcpu=native \
-              -Isource \
               -i \
               -of=rgb-encode-pow-probe \
               tests/performance/rgb_encode_pow_probe.d
@@ -113,12 +113,11 @@ jobs:
       - name: Build focused release probe
         shell: bash
         run: |
-          "$DC" \
+          bash .github/scripts/run-compiler-probe.sh "$DC" \
               -O3 \
               -release \
               -boundscheck=off \
               -mcpu=native \
-              -Isource \
               -i \
               -of=oklch-chroma-probe \
               tests/performance/oklch_chroma_probe.d
@@ -150,12 +149,11 @@ jobs:
       - name: Build focused release probe
         shell: bash
         run: |
-          "$DC" \
+          bash .github/scripts/run-compiler-probe.sh "$DC" \
               -O3 \
               -release \
               -boundscheck=off \
               -mcpu=native \
-              -Isource \
               -i \
               -of=oklab-extreme-fallback-probe \
               tests/performance/oklab_extreme_fallback_probe.d
@@ -187,12 +185,11 @@ jobs:
       - name: Build focused release probe
         shell: bash
         run: |
-          "$DC" \
+          bash .github/scripts/run-compiler-probe.sh "$DC" \
               -O3 \
               -release \
               -boundscheck=off \
               -mcpu=native \
-              -Isource \
               -i \
               -of=xyz-linear-rgb-production-probe \
               tests/performance/xyz_linear_rgb_production_probe.d
@@ -224,12 +221,11 @@ jobs:
       - name: Build focused release probe
         shell: bash
         run: |
-          "$DC" \
+          bash .github/scripts/run-compiler-probe.sh "$DC" \
               -O3 \
               -release \
               -boundscheck=off \
               -mcpu=native \
-              -Isource \
               -i \
               -of=gamut-production-probe \
               tests/performance/gamut_production_probe.d

@@ -84,7 +84,8 @@ jobs:
               source="$1"
               object="$2"
 
-              "$DC" -c -I"$GITHUB_WORKSPACE/source" -i -of="$object" "$source"
+              bash .github/scripts/run-compiler-probe.sh "$DC" \
+                  -c -i -of="$object" "$source"
           }
 
           compile_fail()
@@ -92,7 +93,8 @@ jobs:
               source="$1"
               object="$2"
 
-              if "$DC" -c -I"$GITHUB_WORKSPACE/source" -i -of="$object" "$source" >"$tmp/negative.log" 2>&1
+              if bash .github/scripts/run-compiler-probe.sh "$DC" \
+                  -c -i -of="$object" "$source" >"$tmp/negative.log" 2>&1
               then
                   echo "Unexpected compile success: $source"
                   cat "$tmp/negative.log"
