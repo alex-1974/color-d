@@ -51,6 +51,7 @@ jobs:
         uses: dlang-community/setup-dlang@v2
         with:
           compiler: ${{ matrix.compiler }}
+          dub: 1.40.0
 
       - name: Toolchain versions
         run: |
@@ -72,7 +73,9 @@ jobs:
 
           for probe in named_arguments public_api_root_surface public_api_direct_modules
           do
-              "$DC" -c -I"$GITHUB_WORKSPACE/source" -i                   -of="$tmp/$probe.o"                   "$GITHUB_WORKSPACE/tests/compat/$probe.d"
+              bash .github/scripts/run-compiler-probe.sh "$DC" \
+                  -c -i -of="$tmp/$probe.o" \
+                  "tests/compat/$probe.d"
           done
 
       - name: Public special-value semantics
@@ -82,7 +85,9 @@ jobs:
           tmp="$(mktemp -d)"
           trap 'rm -rf "$tmp"' EXIT
 
-          "$DC" -I"$GITHUB_WORKSPACE/source" -i               -of="$tmp/special-values"               "$GITHUB_WORKSPACE/tests/numerical/special_value_semantics.d"
+          bash .github/scripts/run-compiler-probe.sh "$DC" \
+              -i -of="$tmp/special-values" \
+              tests/numerical/special_value_semantics.d
 
           "$tmp/special-values"
 
