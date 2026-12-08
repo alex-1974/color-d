@@ -1,0 +1,200 @@
+[
+  {
+    "compiler": "dmd-2.111.0",
+    "mode": "default",
+    "command": [
+      "/home/alexander/.local/bin/dub-dlang-baseline",
+      "test",
+      "--force",
+      "--cache=local",
+      "-v",
+      "--compiler=/home/alexander/.local/bin/dmd-2.111.0"
+    ],
+    "DFLAGS": null,
+    "exit": 0,
+    "unittest_flag": true,
+    "passed_17_modules": true
+  },
+  {
+    "compiler": "dmd-2.111.0",
+    "mode": "optimized",
+    "command": [
+      "/home/alexander/.local/bin/dub-dlang-baseline",
+      "test",
+      "--force",
+      "--cache=local",
+      "-v",
+      "--compiler=/home/alexander/.local/bin/dmd-2.111.0",
+      "--build=release"
+    ],
+    "DFLAGS": "-O -release -inline -unittest",
+    "exit": 0,
+    "unittest_flag": true,
+    "passed_17_modules": true
+  },
+  {
+    "compiler": "dmd-2.112.1",
+    "mode": "default",
+    "command": [
+      "/home/alexander/.local/bin/dub-dlang-baseline",
+      "test",
+      "--force",
+      "--cache=local",
+      "-v",
+      "--compiler=/home/alexander/.local/bin/dmd-2.112.1"
+    ],
+    "DFLAGS": null,
+    "exit": 0,
+    "unittest_flag": true,
+    "passed_17_modules": true
+  },
+  {
+    "compiler": "dmd-2.112.1",
+    "mode": "optimized",
+    "command": [
+      "/home/alexander/.local/bin/dub-dlang-baseline",
+      "test",
+      "--force",
+      "--cache=local",
+      "-v",
+      "--compiler=/home/alexander/.local/bin/dmd-2.112.1",
+      "--build=release"
+    ],
+    "DFLAGS": "-O -release -inline -unittest",
+    "exit": 0,
+    "unittest_flag": true,
+    "passed_17_modules": true
+  },
+  {
+    "compiler": "dmd-2.113.0",
+    "mode": "default",
+    "command": [
+      "/home/alexander/.local/bin/dub-dlang-baseline",
+      "test",
+      "--force",
+      "--cache=local",
+      "-v",
+      "--compiler=/home/alexander/.local/bin/dmd-2.113.0"
+    ],
+    "DFLAGS": null,
+    "exit": 0,
+    "unittest_flag": true,
+    "passed_17_modules": true
+  },
+  {
+    "compiler": "dmd-2.113.0",
+    "mode": "optimized",
+    "command": [
+      "/home/alexander/.local/bin/dub-dlang-baseline",
+      "test",
+      "--force",
+      "--cache=local",
+      "-v",
+      "--compiler=/home/alexander/.local/bin/dmd-2.113.0",
+      "--build=release"
+    ],
+    "DFLAGS": "-O -release -inline -unittest",
+    "exit": 0,
+    "unittest_flag": true,
+    "passed_17_modules": true
+  },
+  {
+    "compiler": "ldc-1.41.0",
+    "mode": "default",
+    "command": [
+      "/home/alexander/.local/bin/dub-dlang-baseline",
+      "test",
+      "--force",
+      "--cache=local",
+      "-v",
+      "--compiler=/home/alexander/.local/bin/ldc-1.41.0"
+    ],
+    "DFLAGS": null,
+    "exit": 2,
+    "unittest_flag": true,
+    "passed_17_modules": false
+  },
+  {
+    "compiler": "ldc-1.41.0",
+    "mode": "optimized",
+    "command": [
+      "/home/alexander/.local/bin/dub-dlang-baseline",
+      "test",
+      "--force",
+      "--cache=local",
+      "-v",
+      "--compiler=/home/alexander/.local/bin/ldc-1.41.0",
+      "--build=release"
+    ],
+    "DFLAGS": "-O3 -release -unittest",
+    "exit": 2,
+    "unittest_flag": true,
+    "passed_17_modules": false
+  },
+  {
+    "compiler": "ldc-1.42.0",
+    "mode": "default",
+    "command": [
+      "/home/alexander/.local/bin/dub-dlang-baseline",
+      "test",
+      "--force",
+      "--cache=local",
+      "-v",
+      "--compiler=/home/alexander/.local/bin/ldc-1.42.0"
+    ],
+    "DFLAGS": null,
+    "exit": 0,
+    "unittest_flag": true,
+    "passed_17_modules": true
+  },
+  {
+    "compiler": "ldc-1.42.0",
+    "mode": "optimized",
+    "command": [
+      "/home/alexander/.local/bin/dub-dlang-baseline",
+      "test",
+      "--force",
+      "--cache=local",
+      "-v",
+      "--compiler=/home/alexander/.local/bin/ldc-1.42.0",
+      "--build=release"
+    ],
+    "DFLAGS": "-O3 -release -unittest",
+    "exit": 0,
+    "unittest_flag": true,
+    "passed_17_modules": true
+  },
+  {
+    "compiler": "ldc-1.43.0",
+    "mode": "default",
+    "command": [
+      "/home/alexander/.local/bin/dub-dlang-baseline",
+      "test",
+      "--force",
+      "--cache=local",
+      "-v",
+      "--compiler=/home/alexander/.local/bin/ldc-1.43.0"
+    ],
+    "DFLAGS": null,
+    "exit": 0,
+    "unittest_flag": true,
+    "passed_17_modules": true
+  },
+  {
+    "compiler": "ldc-1.43.0",
+    "mode": "optimized",
+    "command": [
+      "/home/alexander/.local/bin/dub-dlang-baseline",
+      "test",
+      "--force",
+      "--cache=local",
+      "-v",
+      "--compiler=/home/alexander/.local/bin/ldc-1.43.0",
+      "--build=release"
+    ],
+    "DFLAGS": "-O3 -release -unittest",
+    "exit": 0,
+    "unittest_flag": true,
+    "passed_17_modules": true
+  }
+]

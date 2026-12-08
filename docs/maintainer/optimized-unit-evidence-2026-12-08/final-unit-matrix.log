@@ -1,0 +1,12 @@
+dmd-2.111.0-default 0 enabled True 17 modules True
+dmd-2.111.0-optimized 0 enabled True 17 modules True
+dmd-2.112.1-default 0 enabled True 17 modules True
+dmd-2.112.1-optimized 0 enabled True 17 modules True
+dmd-2.113.0-default 0 enabled True 17 modules True
+dmd-2.113.0-optimized 0 enabled True 17 modules True
+ldc-1.41.0-default 2 enabled True 17 modules False
+ldc-1.41.0-optimized 2 enabled True 17 modules False
+ldc-1.42.0-default 0 enabled True 17 modules True
+ldc-1.42.0-optimized 0 enabled True 17 modules True
+ldc-1.43.0-default 0 enabled True 17 modules True
+ldc-1.43.0-optimized 0 enabled True 17 modules True

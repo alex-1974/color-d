@@ -1,0 +1,20 @@
+['/home/alexander/.local/bin/dmd-2.111.0', 'tests/numerical/ray_trace_rounding_probe.d', '-of.dub/optimized-unit-evidence/sqrt-final-dmd-2.111.0-default']
+direct=0.20782898366451263 materialized=0.20782898366451263 wide=0.20782899317264875
+['/home/alexander/.local/bin/dmd-2.111.0', '-O', '-release', '-inline', 'tests/numerical/ray_trace_rounding_probe.d', '-of.dub/optimized-unit-evidence/sqrt-final-dmd-2.111.0-optimized']
+direct=0.20782899856567383 materialized=0.20782898366451263 wide=0.20782899317264875
+['/home/alexander/.local/bin/dmd-2.112.1', 'tests/numerical/ray_trace_rounding_probe.d', '-of.dub/optimized-unit-evidence/sqrt-final-dmd-2.112.1-default']
+direct=0.20782898366451263 materialized=0.20782898366451263 wide=0.20782899317264875
+['/home/alexander/.local/bin/dmd-2.112.1', '-O', '-release', '-inline', 'tests/numerical/ray_trace_rounding_probe.d', '-of.dub/optimized-unit-evidence/sqrt-final-dmd-2.112.1-optimized']
+direct=0.20782899856567383 materialized=0.20782898366451263 wide=0.20782899317264875
+['/home/alexander/.local/bin/dmd-2.113.0', 'tests/numerical/ray_trace_rounding_probe.d', '-of.dub/optimized-unit-evidence/sqrt-final-dmd-2.113.0-default']
+direct=0.20782898366451263 materialized=0.20782898366451263 wide=0.20782899317264875
+['/home/alexander/.local/bin/dmd-2.113.0', '-O', '-release', '-inline', 'tests/numerical/ray_trace_rounding_probe.d', '-of.dub/optimized-unit-evidence/sqrt-final-dmd-2.113.0-optimized']
+direct=0.20782899856567383 materialized=0.20782898366451263 wide=0.20782899317264875
+['/home/alexander/.local/bin/ldc-1.42.0', 'tests/numerical/ray_trace_rounding_probe.d', '-of.dub/optimized-unit-evidence/sqrt-final-ldc-1.42.0-default']
+direct=0.20782898366451263 materialized=0.20782898366451263 wide=0.20782899317264875
+['/home/alexander/.local/bin/ldc-1.42.0', '-O3', '-release', 'tests/numerical/ray_trace_rounding_probe.d', '-of.dub/optimized-unit-evidence/sqrt-final-ldc-1.42.0-optimized']
+direct=0.20782898366451263 materialized=0.20782898366451263 wide=0.20782899317264875
+['/home/alexander/.local/bin/ldc-1.43.0', 'tests/numerical/ray_trace_rounding_probe.d', '-of.dub/optimized-unit-evidence/sqrt-final-ldc-1.43.0-default']
+direct=0.20782898366451263 materialized=0.20782898366451263 wide=0.20782899317264875
+['/home/alexander/.local/bin/ldc-1.43.0', '-O3', '-release', 'tests/numerical/ray_trace_rounding_probe.d', '-of.dub/optimized-unit-evidence/sqrt-final-ldc-1.43.0-optimized']
+direct=0.20782898366451263 materialized=0.20782898366451263 wide=0.20782899317264875

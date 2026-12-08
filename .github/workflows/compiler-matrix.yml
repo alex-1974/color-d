@@ -59,10 +59,10 @@ jobs:
           dub --version
 
       - name: Debug unittests
-        run: dub test --compiler="$DC" --build=debug --force
+        run: bash .github/scripts/run-unit-tests.sh "$DC" default
 
       - name: Release unittests
-        run: dub test --compiler="$DC" --build=release --force
+        run: bash .github/scripts/run-unit-tests.sh "$DC" optimized
 
       - name: Public API compile contracts
         shell: bash

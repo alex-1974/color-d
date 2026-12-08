@@ -219,3 +219,16 @@ the final unsigned patch commit and final cleanliness verification.
 - No upstream compiler issue is filed or claimed necessary for this specified
   precision difference. No compiler-version fork, forced rounding overhead or
   new `@trusted` code is introduced.
+CI now invokes .github/scripts/run-unit-tests.sh for default and optimized modes.
+It explicitly enables -unittest, uses compiler-appropriate optimization flags,
+and requires nonempty actual runtime unittest discovery. A successful build
+without a unittest marker is rejected (tested with a stub build tool).
+The independently qualified Ray Trace correction is confined to unittest code;
+production arithmetic and public API remain byte-identical. Local latest-DMD
+and latest-LDC optimized runs through the actual CI runner pass 17 modules.
+The retained final matrix covers all four supported compilers in both modes;
+LDC 1.41 remains a diagnostic cbrt failure. Original precision reduction,
+independent high-precision reference and mutation controls are described in
+optimized-unit-investigation.md. Small matrix/oracle/mutation receipts are
+tracked in optimized-unit-evidence-2026-12-08; broad raw CSVs remain at their
+explicit historical local evidence path, not falsely claimed as Git content.
